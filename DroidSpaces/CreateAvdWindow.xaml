@@ -1,0 +1,27 @@
+<Window x:Class="DroidSpaces.CreateAvdWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Создать Android-устройство" Width="560" Height="500" MinWidth="500" MinHeight="460"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Background="#111827" Foreground="#F5F7FB" FontFamily="Segoe UI">
+    <Grid Margin="25">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Новое виртуальное устройство" FontSize="22" FontWeight="Bold" />
+            <TextBlock Text="Каждый AVD хранит собственный образ и пользовательские данные." FontSize="12" Foreground="#8D9AB0" Margin="0,6,0,0" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,25,0,15">
+            <TextBlock Text="ИМЯ УСТРОЙСТВА" FontSize="10" FontWeight="Bold" Foreground="#8D9AB0" />
+            <TextBox x:Name="NameBox" Text="Droid_API" Margin="0,7,0,18" />
+            <TextBlock Text="СИСТЕМНЫЙ ОБРАЗ" FontSize="10" FontWeight="Bold" Foreground="#8D9AB0" />
+            <ComboBox x:Name="ImageBox" DisplayMemberPath="Label" Margin="0,7,0,18" />
+            <TextBlock Text="ПРОФИЛЬ УСТРОЙСТВА" FontSize="10" FontWeight="Bold" Foreground="#8D9AB0" />
+            <ComboBox x:Name="DeviceBox" DisplayMemberPath="Name" Margin="0,7,0,0" />
+            <TextBlock Text="Если профили устройств не загрузились, можно оставить стандартный профиль." FontSize="11" Foreground="#8D9AB0" TextWrapping="Wrap" Margin="0,8,0,0" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" IsCancel="True" MinWidth="100" Margin="0,0,9,0" />
+            <Button Content="Создать AVD" IsDefault="True" Style="{StaticResource PrimaryButton}" MinWidth="125" Click="Create_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
